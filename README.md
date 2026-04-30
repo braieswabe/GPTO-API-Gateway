@@ -12,10 +12,13 @@ This service is intentionally separate from the dashboard app. Deploy it as its 
 - Optional: `PORT` defaults to `4011`
 - Optional: `DASHBOARD_REFRESH_COOLDOWN_SECONDS` defaults to `300`
 
+On Vercel, set these in Project Settings or with `vercel env add`; do not rely on `.env`. See [docs/vercel-env.md](docs/vercel-env.md).
+
 ## Local
 
 ```sh
 pnpm install
+pnpm vercel:env:check
 pnpm migrate
 PORT=4011 pnpm dev
 ```

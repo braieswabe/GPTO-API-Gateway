@@ -32,6 +32,10 @@ export function corsHeaders(request) {
 }
 
 export function sendJson(response, statusCode, payload, request = null) {
+  if (statusCode === 204 || payload === null || payload === undefined) {
+    sendNoContent(response, statusCode, request);
+    return;
+  }
   const body = request?.method === 'HEAD' ? '' : JSON.stringify(payload);
   response.writeHead(statusCode, {
     'content-type': 'application/json; charset=utf-8',

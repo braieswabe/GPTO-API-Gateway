@@ -8,6 +8,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "migrate": "node scripts/migrate.js",
+    "vercel:env:check": "node scripts/check-env.js",
     "test": "node --test",
     "type-check": "node --check src/server.js && node --check src/*.js && node --check scripts/*.js && node --check api/index.js && node --check 'api/[...path].js'"
   },
@@ -15,6 +16,6 @@
     "postgres": "^3.4.8"
   },
   "engines": {
-    "node": ">=18.18.0"
+    "node": "20.x"
   }
 }

@@ -107,6 +107,22 @@ async function enqueueIfStale(row, identity, request) {
 export async function route(request) {
   const { method, url } = request;
 
+  if ((method === 'GET' || method === 'HEAD') && url.pathname === '/') {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        service: 'gpto-insights-api',
+        message: 'GPTO Insights API Gateway is running. Use /internal/health for health checks.',
+        health: '/internal/health',
+      },
+    };
+  }
+
+  if ((method === 'GET' || method === 'HEAD') && url.pathname === '/favicon.ico') {
+    return { status: 204, body: null };
+  }
+
   if ((method === 'GET' || method === 'HEAD') && url.pathname === '/internal/health') {
     return {
       status: 200,
